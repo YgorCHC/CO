@@ -1,0 +1,33 @@
+return = {
+	['FreeGift'] = {
+		Name = 'FreeGift',
+		Title = 'Free Gift',
+		Description = 'Get a free gift every day!',
+		Icon = 'rbxassetid://114994847107226',
+		Style = 'XMAS',
+		Price = 0,
+
+		ResetRespawn = true,
+		ResetTime = 24 * (60*60),
+
+		Expire = false,
+		ExpireTime = 9999,
+
+		OnPurchase = function(plr, Infos)
+			local Premios = {
+				[0] = function(plr)
+  					Reward(plr, {
+      				Money = 300,
+      				Reason = 'Merry Christmas!'
+  			    })
+				end,
+			}
+
+			local Premio = Premios[Infos.ResetedAmount] or Premios[0]
+
+			if Premio then
+				Premio(plr)
+			end
+		end,
+	}
+}
